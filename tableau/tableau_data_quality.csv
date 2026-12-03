@@ -1,0 +1,6 @@
+check_name,rows_affected
+duplicate_applications,813
+hired_before_applied,53
+jobs_without_valid_employer,42
+salary_min_greater_than_max,56
+category_label_not_standard,70
