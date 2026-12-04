@@ -1,12 +1,14 @@
 -- 03_funnel_by_category.sql  (SQL Server)
 USE TalentHub;
 GO
+-- Count the number of views, applications, interviews, and hires by category.
 WITH views AS (
     SELECT j.category, COUNT(*) AS views
     FROM job_views v
     JOIN v_jobs_clean j ON j.job_id = v.job_id
     GROUP BY j.category
 ),
+-- Count the number of applications, interviews, and hires by category.
 apps AS (
     SELECT j.category,
            COUNT(*)                                             AS applications,

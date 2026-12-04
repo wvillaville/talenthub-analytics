@@ -127,7 +127,7 @@ if os.path.exists(db):
     os.remove(db)
 con = sqlite3.connect(db)
 for name, df in tables.items():
-    df.to_csv(os.path.join(OUT, "data", f"{name}.csv"), index=False, quoting=csv.QUOTE_MINIMAL)
+    df.to_csv(os.path.join(OUT, "data", f"{name}.csv"), index=False, quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
     df.to_sql(name, con, index=False)
     print(f"{name:16s} {len(df):>8,d} rows")
 for s in ["CREATE INDEX ix_views_job ON job_views(job_id)", "CREATE INDEX ix_apps_job ON applications(job_id)",

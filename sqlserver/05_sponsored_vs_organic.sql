@@ -1,12 +1,13 @@
 -- 05_sponsored_vs_organic.sql  (SQL Server)
+-- how worth is sponsored vs organic traffic, in terms of applications and hires?
 USE TalentHub;
 GO
-WITH v AS (SELECT job_id, COUNT(*) AS views FROM job_views GROUP BY job_id),
-     a AS (SELECT job_id,
+WITH v AS (SELECT job_id, COUNT(*) AS views FROM job_views GROUP BY job_id), -- views per job
+     a AS (SELECT job_id, -- applications and hires per job
                   COUNT(*) AS applications,
                   SUM(CASE WHEN status = 'hired' THEN 1 ELSE 0 END) AS hires
            FROM v_applications_clean GROUP BY job_id),
-     s AS (SELECT job_id, SUM(spend_usd) AS spend_usd FROM sponsored_spend GROUP BY job_id)
+     s AS (SELECT job_id, SUM(spend_usd) AS spend_usd FROM sponsored_spend GROUP BY job_id) -- spend per job
 SELECT
     CASE j.is_sponsored WHEN 1 THEN 'Sponsored' ELSE 'Organic' END AS job_type,
     COUNT(*)                                                          AS jobs,

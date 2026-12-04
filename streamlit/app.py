@@ -218,3 +218,4 @@ with tab_quality:
         "- **Category labels:** trimmed and mapped to the standard names"
     )
     st.caption("Raw tables are never changed. All fixes live in the clean views.")
+
